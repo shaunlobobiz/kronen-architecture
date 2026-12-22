@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #09090B;
+  --color-charcoal: #121214;
+  --color-concrete: #1C1C1F;
+  --color-warmwhite: #F4F1EC;
+  --color-stonegrey: #8C8881;
+  --color-bronze: #B89F80;
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #F4F1EC;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #09090B;
+    color: #F4F1EC;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #B89F80;
+    color: #09090B;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural film grain */
+.film-grain {
+  background-image: radial-gradient(rgba(244, 241, 236, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Architectural blueprint grid */
+.arch-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 236, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 236, 0.04) 1px, transparent 1px);
+}
+
+.arch-grid-light {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 20, 0.05) 1px, transparent 1px);
+}
+
+/* Ken Burns slow architectural fallback */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C30;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B89F80;
+}
+
+/* Hide horizontal scrollbar on touch reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom cursor hiding on desktop when active */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
