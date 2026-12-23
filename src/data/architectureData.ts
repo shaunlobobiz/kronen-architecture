@@ -42,21 +42,21 @@ export interface ProcessStage {
 }
 
 export const HERO_VIDEO: VideoAsset = {
-  landscape: 'https://videos.pexels.com/video-files/38675652/16428547_3840_2160_30fps.mp4',
-  portrait: 'https://videos.pexels.com/video-files/40807361/17436023_2160_3840_30fps.mp4',
+  landscape: '/reels/38675652-16428547_3840_2160_30fps.mp4',
+  portrait: '/reels/40807361-17436023_2160_3840_30fps.mp4',
   poster:
-    'https://images.pexels.com/videos/38675652/architecture-blue-sky-contemporary-architecture-elegant-home-38675652.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+    '/reels/poster-38675652.jpg',
   posterPortrait:
-    'https://images.pexels.com/videos/40807361/pexels-photo-40807361.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+    '/reels/poster-40807361.jpg',
   credit: 'Alef Morais / Pexels',
 };
 
 export const INTRO_VIDEO: VideoAsset = {
-  landscape: 'https://videos.pexels.com/video-files/7168645/7168645-uhd_3840_2160_25fps.mp4',
-  portrait: 'https://videos.pexels.com/video-files/6221103/6221103-uhd_2160_4096_25fps.mp4',
-  poster: 'https://images.pexels.com/videos/7168645/pexels-photo-7168645.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+  landscape: '/reels/7168645-7168645-uhd_3840_2160_25fps.mp4',
+  portrait: '/reels/6221103-6221103-uhd_2160_4096_25fps.mp4',
+  poster: '/reels/poster-7168645.jpg',
   posterPortrait:
-    'https://images.pexels.com/videos/6221103/pexels-photo-6221103.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+    '/reels/poster-6221103.jpg',
   credit: 'Tima Miroshnichenko & cottonbro / Pexels',
 };
 
@@ -173,8 +173,8 @@ export const SERVICES: ServiceItem[] = [
       'Spatial concepting, site-responsive massing, architectural detailing, and 3D BIM coordination crafted for timeless permanence.',
     deliverables: ['Masterplanning & Feasibility', 'Architectural Concept & Schematic', 'BIM & Technical Documentation'],
     video: {
-      landscape: 'https://videos.pexels.com/video-files/7168430/7168430-uhd_3840_2160_25fps.mp4',
-      poster: 'https://images.pexels.com/videos/7168430/pexels-photo-7168430.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      landscape: '/reels/7168430-7168430-uhd_3840_2160_25fps.mp4',
+      poster: '/reels/poster-7168430.jpg',
       credit: 'Tima Miroshnichenko / Pexels',
     },
   },
@@ -187,9 +187,9 @@ export const SERVICES: ServiceItem[] = [
       'Bespoke luxury villas, hillside estates, and architectural private homes executed with uncompromising site supervision.',
     deliverables: ['Custom Concrete & Steel Homes', 'Complex Terrain & Coastal Builds', 'Turnkey Envelope & MEP Integration'],
     video: {
-      landscape: 'https://videos.pexels.com/video-files/19630917/19630917-uhd_3840_2160_60fps.mp4',
+      landscape: '/reels/19630917-19630917-uhd_3840_2160_60fps.mp4',
       poster:
-        'https://images.pexels.com/videos/19630917/advertisement-backyard-bird-s-eye-view-birdonflight-19630917.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-19630917.jpg',
       credit: 'binary Ego / Pexels',
     },
   },
@@ -202,9 +202,9 @@ export const SERVICES: ServiceItem[] = [
       'Flagship corporate headquarters, boutique hospitality developments, and high-performance multi-story structures.',
     deliverables: ['High-Rise & Mid-Rise Structures', 'Curtain Wall & Facade Engineering', 'Strict Schedule & Cost Governance'],
     video: {
-      landscape: 'https://videos.pexels.com/video-files/20568183/20568183-uhd_3840_2160_30fps.mp4',
+      landscape: '/reels/20568183-20568183-uhd_3840_2160_30fps.mp4',
       poster:
-        'https://images.pexels.com/videos/20568183/building-cranes-construction-site-high-rise-construction-new-apartment-builds-20568183.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-20568183.jpg',
       credit: 'David Pickup / Pexels',
     },
   },
@@ -217,9 +217,9 @@ export const SERVICES: ServiceItem[] = [
       'Seismic resilience, long-span cantilevers, geotechnical foundations, and post-tensioned concrete systems engineered in-house.',
     deliverables: ['Deep Foundations & Retention', 'Post-Tensioned & Steel Frames', 'Value Engineering & Load Optimization'],
     video: {
-      landscape: 'https://videos.pexels.com/video-files/30810788/13178195_3840_2160_60fps.mp4',
+      landscape: '/reels/30810788-13178195_3840_2160_60fps.mp4',
       poster:
-        'https://images.pexels.com/videos/30810788/view-of-long-thanh-international-airport-in-vietnam-30810788.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-30810788.jpg',
       credit: 'Toàn BDS / Pexels',
     },
   },
@@ -232,8 +232,8 @@ export const SERVICES: ServiceItem[] = [
       'End-to-end stewardship from land acquisition due diligence and permitting to procurement, commissioning, and handover.',
     deliverables: ['Pre-Construction & Permitting', 'Open-Book Procurement', 'Executive Owner Representation'],
     video: {
-      landscape: 'https://videos.pexels.com/video-files/35082942/14862655_1920_1080_60fps.mp4',
-      poster: 'https://images.pexels.com/videos/35082942/pexels-photo-35082942.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      landscape: '/reels/35082942-14862655_1920_1080_60fps.mp4',
+      poster: '/reels/poster-35082942.jpg',
       credit: 'Nothing Ahead / Pexels',
     },
   },
@@ -247,9 +247,9 @@ export const SERVICES: ServiceItem[] = [
     deliverables: ['Material & Stone Curation', 'Architectural Lighting Design', 'Custom Joinery & Spatial Styling'],
     secondary: true,
     video: {
-      landscape: 'https://videos.pexels.com/video-files/40807458/17436301_3840_2160_30fps.mp4',
+      landscape: '/reels/40807458-17436301_3840_2160_30fps.mp4',
       poster:
-        'https://images.pexels.com/videos/40807458/architectural-photography-contemporary-home-interior-design-luxury-interiors-40807458.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-40807458.jpg',
       credit: 'Alef Morais / Pexels',
     },
   },
@@ -264,9 +264,9 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Every landmark begins on the land. We analyze topography, solar paths, soil conditions, and zoning envelopes to establish a clear architectural thesis and realistic capital budget.',
     deliverable: 'Geotechnical Brief · Massing Studies · Feasibility Matrix',
     video: {
-      landscape: 'https://videos.pexels.com/video-files/38611489/16398609_1920_1080_25fps.mp4',
+      landscape: '/reels/38611489-16398609_1920_1080_25fps.mp4',
       poster:
-        'https://images.pexels.com/videos/38611489/architecture-building-business-business-building-38611489.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-38611489.jpg',
       credit: 'Jakub Zerdzicki / Pexels',
     },
   },
@@ -278,8 +278,8 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Spatial proportions, structural rhythm, and natural daylighting are refined through full 3D architectural modeling and physical stone, concrete, and metal mockups.',
     deliverable: 'Architectural Package · 3D Digital Twin · Material Palette',
     video: {
-      landscape: 'https://videos.pexels.com/video-files/40808151/17436667_1920_1080_30fps.mp4',
-      poster: 'https://images.pexels.com/videos/40808151/modern-facade-40808151.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      landscape: '/reels/40808151-17436667_1920_1080_30fps.mp4',
+      poster: '/reels/poster-40808151.jpg',
       credit: 'Alef Morais / Pexels',
     },
   },
@@ -291,9 +291,9 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Before a single cubic meter of concrete is poured, our structural and MEP engineers clash-test every steel beam, rebar cage, conduit, and post-tension tendon digitally.',
     deliverable: 'Structural Calculations · Clash-Free BIM · Permit Drawings',
     video: {
-      landscape: 'https://videos.pexels.com/video-files/39924255/17034404_2160_3840_30fps.mp4',
+      landscape: '/reels/39924255-17034404_2160_3840_30fps.mp4',
       poster:
-        'https://images.pexels.com/videos/39924255/pexels-photo-39924255.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+        '/reels/poster-39924255.jpg',
       credit: 'Sergei Starostin / Pexels',
     },
   },
@@ -305,8 +305,8 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Dedicated site directors, structural inspectors, and master concrete & steel crews execute with military scheduling, laser-verified tolerances, and weekly visual reporting.',
     deliverable: 'Laser-Leveled Structural Shell · QA/QC Logs · Weekly Drone Reels',
     video: {
-      landscape: 'https://videos.pexels.com/video-files/14134326/14134326-uhd_3840_2160_25fps.mp4',
-      poster: 'https://images.pexels.com/videos/14134326/pexels-photo-14134326.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      landscape: '/reels/14134326-14134326-uhd_3840_2160_25fps.mp4',
+      poster: '/reels/poster-14134326.jpg',
       credit: 'utopia 36 / Pexels',
     },
   },
@@ -318,9 +318,9 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Comprehensive systems testing, facade sealing certification, architectural lighting calibration, and an effortless white-glove handover built to endure for decades.',
     deliverable: 'Commissioning Dossier · As-Built Archive · Structural Warranty',
     video: {
-      landscape: 'https://videos.pexels.com/video-files/39576523/16868251_3840_2160_30fps.mp4',
+      landscape: '/reels/39576523-16868251_3840_2160_30fps.mp4',
       poster:
-        'https://images.pexels.com/videos/39576523/architecture-beach-exterior-home-39576523.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+        '/reels/poster-39576523.jpg',
       credit: 'Alef Morais / Pexels',
     },
   },
@@ -328,44 +328,44 @@ export const PROCESS_STAGES: ProcessStage[] = [
 
 export const WHY_CHOOSE_VIDEOS = {
   foundations: {
-    landscape: 'https://videos.pexels.com/video-files/34199756/14495376_2160_3840_30fps.mp4',
-    poster: 'https://images.pexels.com/videos/34199756/concrete-34199756.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+    landscape: '/reels/34199756-14495376_2160_3840_30fps.mp4',
+    poster: '/reels/poster-34199756.jpg',
     credit: 'SÀI GÒN BÊ TÔNG / Pexels',
   },
   timelapse: {
-    landscape: 'https://videos.pexels.com/video-files/9425993/9425993-uhd_3840_2160_30fps.mp4',
+    landscape: '/reels/9425993-9425993-uhd_3840_2160_30fps.mp4',
     poster:
-      'https://images.pexels.com/videos/9425993/building-city-sky-construction-engineering-9425993.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      '/reels/poster-9425993.jpg',
     credit: 'Site Engine / Pexels',
   },
 };
 
 export const INTERIOR_VIDEOS = {
   staircase: {
-    landscape: 'https://videos.pexels.com/video-files/38413576/16311811_2160_3840_30fps.mp4',
+    landscape: '/reels/38413576-16311811_2160_3840_30fps.mp4',
     poster:
-      'https://images.pexels.com/videos/38413576/architectural-detail-luxury-home-minimalist-design-modern-interior-38413576.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+      '/reels/poster-38413576.jpg',
     credit: 'Alef Morais / Pexels',
   },
   atrium: {
-    landscape: 'https://videos.pexels.com/video-files/38675643/16428573_3840_2160_30fps.mp4',
+    landscape: '/reels/38675643-16428573_3840_2160_30fps.mp4',
     poster:
-      'https://images.pexels.com/videos/38675643/architectural-design-contemporary-home-double-height-entrance-hall-38675643.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      '/reels/poster-38675643.jpg',
     credit: 'Alef Morais / Pexels',
   },
   skylight: {
-    landscape: 'https://videos.pexels.com/video-files/38675646/16428548_3840_2160_30fps.mp4',
+    landscape: '/reels/38675646-16428548_3840_2160_30fps.mp4',
     poster:
-      'https://images.pexels.com/videos/38675646/architectural-detail-ceiling-design-contemporary-home-interior-design-38675646.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+      '/reels/poster-38675646.jpg',
     credit: 'Alef Morais / Pexels',
   },
 };
 
 export const CLOSING_VIDEO: VideoAsset = {
-  landscape: 'https://videos.pexels.com/video-files/14134195/14134195-uhd_3840_2160_25fps.mp4',
-  portrait: 'https://videos.pexels.com/video-files/34708753/14711711_1080_1920_60fps.mp4',
-  poster: 'https://images.pexels.com/videos/14134195/pexels-photo-14134195.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
+  landscape: '/reels/14134195-14134195-uhd_3840_2160_25fps.mp4',
+  portrait: '/reels/34708753-14711711_1080_1920_60fps.mp4',
+  poster: '/reels/poster-14134195.jpg',
   posterPortrait:
-    'https://images.pexels.com/videos/34708753/pexels-photo-34708753.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630',
+    '/reels/poster-34708753.jpg',
   credit: 'utopia 36 & Nothing Ahead / Pexels',
 };

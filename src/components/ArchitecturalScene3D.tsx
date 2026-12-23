@@ -29,7 +29,7 @@ export const ArchitecturalScene3D: React.FC<ArchitecturalScene3DProps> = ({ clas
       antialias: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(1);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -119,25 +119,71 @@ export const ArchitecturalScene3D: React.FC<ArchitecturalScene3DProps> = ({ clas
     window.addEventListener('resize', onResize, { passive: true });
 
     let clockTime = 0;
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      clockTime += 0.0035;
+    let lastFrame = 0;
+    let sceneVisible = true;
+    let rafId = 0;
+
+    // Skip rendering entirely while offscreen or hidden to save battery/GPU
+    let inViewObserver: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== 'undefined') {
+      inViewObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            sceneVisible = entry.isIntersecting;
+            if (sceneVisible && !document.hidden) {
+              cancelAnimationFrame(frameId);
+              lastFrame = 0;
+              frameId = requestAnimationFrame(animate);
+            }
+          });
+        },
+        { threshold: 0.01 }
+      );
+      inViewObserver.observe(container);
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frameId);
+      } else if (sceneVisible) {
+        lastFrame = 0;
+        cancelAnimationFrame(frameId);
+        frameId = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const animate = (now: number) => {
+      if (document.hidden || !sceneVisible) return;
+      rafId = requestAnimationFrame(animate);
+      frameId = rafId;
+
+      // Cap the subtle wireframe overlay to ~30fps to keep scrolling silky
+      if (now - lastFrame < 33) return;
+      const delta = lastFrame ? Math.min(now - lastFrame, 100) : 33;
+      lastFrame = now;
+      clockTime += delta * 0.0001;
 
       const desiredRotY = -0.48 + clockTime * 0.25 + targetMouseX + scrollFactor * 0.65;
       const desiredRotX = 0.24 + targetMouseY - scrollFactor * 0.22;
 
-      structureGroup.rotation.y += (desiredRotY - structureGroup.rotation.y) * 0.04;
-      structureGroup.rotation.x += (desiredRotX - structureGroup.rotation.x) * 0.04;
+      const ease = Math.min(1, delta / 33) * 0.04;
+      structureGroup.rotation.y += (desiredRotY - structureGroup.rotation.y) * ease;
+      structureGroup.rotation.x += (desiredRotX - structureGroup.rotation.x) * ease;
       camera.position.z = 8.5 - scrollFactor * 2.1;
       camera.position.y = 0.6 + scrollFactor * 0.4;
 
       renderer.render(scene, camera);
     };
 
-    animate();
+    rafId = requestAnimationFrame(animate);
+    frameId = rafId;
 
     return () => {
       cancelAnimationFrame(frameId);
+      cancelAnimationFrame(rafId);
+      inViewObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);

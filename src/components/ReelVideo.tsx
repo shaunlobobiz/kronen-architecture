@@ -24,8 +24,12 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const shouldPlayRef = useRef<boolean>(priority || forceActive);
   const [isMobilePortrait, setIsMobilePortrait] = useState<boolean>(false);
-  const [inView, setInView] = useState<boolean>(priority || forceActive);
+  // nearView controls loading (prefetch slightly ahead of the viewport)
+  const [nearView, setNearView] = useState<boolean>(priority || forceActive);
+  // isVisible controls playback (only decode videos that are actually on screen)
+  const [isVisible, setIsVisible] = useState<boolean>(priority || forceActive);
   const [isReady, setIsReady] = useState<boolean>(false);
   const [hasError, setHasError] = useState<boolean>(false);
 
@@ -43,33 +47,51 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
   const activeSrc = isMobilePortrait && asset.portrait ? asset.portrait : asset.landscape;
   const activePoster = isMobilePortrait && asset.posterPortrait ? asset.posterPortrait : asset.poster;
 
-  // Observe intersection to lazily load and play/pause offscreen videos for 60fps performance
+  // Lazy load near the viewport, but only play when actually visible
   useEffect(() => {
-    if (priority || forceActive) {
-      setInView(true);
-      return;
-    }
     const el = containerRef.current;
     if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNearView(true);
+      setIsVisible(true);
+      return;
+    }
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setInView(entry.isIntersecting);
+          if (entry.isIntersecting) setNearView(true);
+          else if (entry.boundingClientRect.top > 0 || entry.boundingClientRect.bottom < 0) {
+            setNearView(false);
+          }
         });
       },
-      { rootMargin: '300px 0px' }
+      { rootMargin: '250px 0px' }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [priority, forceActive]);
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setIsVisible(entry.isIntersecting));
+      },
+      { threshold: 0.01 }
+    );
+
+    loadObserver.observe(el);
+    playObserver.observe(el);
+    return () => {
+      loadObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, []);
+
+  const shouldPlay = isVisible && (nearView || priority || forceActive);
+  shouldPlayRef.current = shouldPlay;
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || hasError) return;
 
-    if (inView) {
+    if (shouldPlay) {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
@@ -79,7 +101,22 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
     } else {
       video.pause();
     }
-  }, [inView, activeSrc, hasError]);
+  }, [shouldPlay, activeSrc, hasError]);
+
+  // Pause when tab is hidden, resume only if still in view
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      const video = videoRef.current;
+      if (!video || hasError) return;
+      if (document.hidden) {
+        video.pause();
+      } else if (shouldPlayRef.current) {
+        video.play().catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [hasError]);
 
   return (
     <div ref={containerRef} className={`relative overflow-hidden bg-[#0E0E10] ${className}`}>
@@ -88,6 +125,7 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
         src={activePoster}
         alt=""
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
         aria-hidden="true"
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           isReady && !hasError ? 'opacity-0' : 'opacity-100 animate-ken-burns'
@@ -99,7 +137,7 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
         <video
           ref={videoRef}
           key={activeSrc}
-          src={inView || priority ? activeSrc : undefined}
+          src={nearView || priority || forceActive ? activeSrc : undefined}
           poster={activePoster}
           muted
           loop
@@ -107,6 +145,7 @@ export const ReelVideo: React.FC<ReelVideoProps> = ({
           autoPlay={priority || forceActive}
           preload={priority ? 'auto' : 'metadata'}
           onCanPlay={() => setIsReady(true)}
+          onLoadedData={() => setIsReady(true)}
           onPlaying={() => setIsReady(true)}
           onError={() => setHasError(true)}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
