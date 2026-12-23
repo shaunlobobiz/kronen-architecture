@@ -88,7 +88,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           </div>
 
           {/* Quick Jump Film Chapters */}
-          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:snap-none sm:px-0">
             {PROJECTS.map((proj, idx) => {
               const active = openId === proj.id;
               return (
@@ -96,7 +96,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   key={proj.id}
                   type="button"
                   onClick={() => scrollToProject(proj.id)}
-                  className={`font-mono-tech shrink-0 border px-3 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                  className={`font-mono-tech inline-flex min-h-[40px] shrink-0 snap-start items-center border px-3.5 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors ${
                     active
                       ? 'border-[#B89F80] bg-[#B89F80] text-[#09090B]'
                       : 'border-[#F4F1EC]/15 bg-[#121214] text-[#8C8881] hover:border-[#B89F80] hover:text-[#F4F1EC]'
@@ -211,7 +211,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       <span className="text-[#F4F1EC]/30">/</span>
                       {project.year}
                     </p>
-                    <h3 className="font-display text-3xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#F4F1EC] uppercase sm:text-5xl md:text-6xl lg:text-7xl">
+                    <h3 className="font-display text-[clamp(1.5rem,7.2vw,1.875rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-[#F4F1EC] uppercase sm:text-5xl md:text-6xl lg:text-7xl">
                       {project.name}
                     </h3>
                     <p className="max-w-xl text-sm leading-relaxed text-[#F4F1EC]/80 sm:text-base">

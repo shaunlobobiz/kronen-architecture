@@ -111,6 +111,42 @@
   scrollbar-width: none;
 }
 
+/* Mobile ergonomics */
+@media (max-width: 639px) {
+  html,
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Lift the smallest mono labels to a legible 11px */
+  .font-mono-tech.text-\[9px\],
+  .font-mono-tech.text-\[10px\] {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* Prevent iOS form-field zoom on focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
 /* Custom cursor hiding on desktop when active */
 @media (pointer: fine) {
   .custom-cursor-active,

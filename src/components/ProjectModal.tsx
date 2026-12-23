@@ -48,7 +48,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             type="button"
             onClick={onClose}
             aria-label="Close project dossier"
-            className="flex h-9 w-9 items-center justify-center border border-[#F4F1EC]/20 text-[#F4F1EC] transition-colors hover:border-[#B89F80] hover:text-[#B89F80]"
+            className="flex h-11 w-11 items-center justify-center border border-[#F4F1EC]/20 text-[#F4F1EC] transition-colors hover:border-[#B89F80] hover:text-[#B89F80] sm:h-9 sm:w-9"
           >
             <X className="h-4 w-4" />
           </button>

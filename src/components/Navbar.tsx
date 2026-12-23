@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               handleLinkClick('#home');
             }}
             data-cursor="HOME"
-            className="group flex items-center gap-3 focus:outline-none"
+            className="group flex min-h-[44px] items-center gap-3 focus:outline-none"
           >
             <div className="flex h-8 w-8 items-center justify-center border border-[#F4F1EC]/25 transition-colors duration-300 group-hover:border-[#B89F80]">
               <span className="h-2.5 w-2.5 bg-[#B89F80] transition-transform duration-300 group-hover:scale-75" />
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               data-cursor={menuOpen ? 'CLOSE' : 'MENU'}
-              className="group flex items-center gap-3 py-2 text-[#F4F1EC] focus:outline-none"
+              className="group flex min-h-[44px] items-center gap-3 py-2 pr-1 text-[#F4F1EC] focus:outline-none"
             >
               <span className="font-mono-tech text-[11px] tracking-[0.22em] uppercase transition-colors group-hover:text-[#B89F80]">
                 {menuOpen ? 'CLOSE' : 'MENU'}
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
 
       {/* Full-Screen Luxury Overlay Menu */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#09090B] transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#09090B] transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
           menuOpen
             ? 'pointer-events-auto opacity-100 [clip-path:inset(0_0_0%_0)]'
             : 'pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)]'
@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
       >
         <div className="arch-grid pointer-events-none absolute inset-0 opacity-60" />
 
-        <div className="relative mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-5 pb-8 pt-28 sm:px-8 md:px-12 md:pb-12 md:pt-32">
+        <div className="relative mx-auto flex min-h-full w-full max-w-[1600px] flex-col justify-between px-5 pb-8 pt-24 sm:px-8 md:px-12 md:pb-12 md:pt-32">
           <div className="grid flex-1 items-center gap-10 lg:grid-cols-12">
             {/* Navigation Links */}
             <nav className="lg:col-span-7" aria-label="Primary Navigation">
@@ -226,14 +226,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
                 href="https://wa.me/15550192834"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-xs tracking-[0.16em] text-[#F4F1EC] uppercase transition-colors hover:text-[#B89F80]"
+                className="inline-flex min-h-[44px] items-center gap-2 py-2 text-xs tracking-[0.16em] text-[#F4F1EC] uppercase transition-colors hover:text-[#B89F80]"
               >
                 <MessageCircle className="h-4 w-4 text-[#B89F80]" />
                 WhatsApp Direct
               </a>
               <a
                 href="mailto:commissions@kronen-studio.com"
-                className="inline-flex items-center gap-2 text-xs tracking-[0.16em] text-[#F4F1EC] uppercase transition-colors hover:text-[#B89F80]"
+                className="inline-flex min-h-[44px] items-center gap-2 py-2 text-xs tracking-[0.16em] text-[#F4F1EC] uppercase transition-colors hover:text-[#B89F80]"
               >
                 <Mail className="h-4 w-4 text-[#B89F80]" />
                 commissions@kronen-studio.com

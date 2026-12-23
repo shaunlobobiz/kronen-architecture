@@ -87,7 +87,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedScope
             </span>
             <span className="h-[1px] w-12 bg-[#B89F80]/50" />
           </div>
-          <h2 className="font-display max-w-6xl text-4xl font-extrabold leading-[0.93] tracking-[-0.03em] text-[#F4F1EC] uppercase sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          <h2 className="font-display max-w-6xl text-[clamp(1.6rem,8.2vw,2.25rem)] font-extrabold leading-[0.93] tracking-[-0.03em] text-[#F4F1EC] uppercase sm:text-6xl md:text-7xl lg:text-[5.5rem]">
             LET&apos;S BUILD SOMETHING{' '}
             <span className="font-serif-editorial font-normal italic text-[#B89F80]">
               EXTRAORDINARY.
@@ -178,7 +178,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedScope
                       message: '',
                     });
                   }}
-                  className="border border-[#F4F1EC]/25 px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#F4F1EC] uppercase transition-colors hover:border-[#B89F80] hover:text-[#B89F80]"
+                  className="inline-flex min-h-[44px] items-center border border-[#F4F1EC]/25 px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#F4F1EC] uppercase transition-colors hover:border-[#B89F80] hover:text-[#B89F80]"
                 >
                   Submit Another Brief
                 </button>
